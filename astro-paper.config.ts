@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro-paper.vercel.app/", // TODO: cambiar por la URL que te dé Vercel,
+    url: "https://astro-paper-three-lovat.vercel.app/",
     title: "Un pensadero",
     description: "Tecnología, malparidéz y no mucho más",
     author: "Miguel Buriticá",

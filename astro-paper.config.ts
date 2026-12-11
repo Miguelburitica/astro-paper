@@ -2,14 +2,14 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://astro-paper.pages.dev/",
-    title: "AstroPaper",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
+    url: "https://astro-paper.vercel.app/", // TODO: cambiar por la URL que te dé Vercel,
+    title: "Un pensadero",
+    description: "Tecnología, malparidéz y no mucho más",
+    author: "Miguel Buriticá",
+    profile: "https://www.linkedin.com/in/miguel-antonio-buritica-vargas/",
     ogImage: "default-og.jpg",
-    lang: "en",
-    timezone: "Asia/Bangkok",
+    lang: "es",
+    timezone: "America/Bogota",
     dir: "ltr",
   },
   posts: {
@@ -23,16 +23,14 @@ export default defineAstroPaperConfig({
     showBackButton: true,
     editPost: {
       enabled: true,
-      url: "https://github.com/satnaing/astro-paper/edit/main/",
+      url: "https://github.com/Miguelburitica/astro-paper/edit/main/",
     },
     search: "pagefind",
     toc: true,
   },
   socials: [
-    { name: "github",   url: "https://github.com/satnaing/astro-paper" },
-    { name: "x",        url: "https://x.com/username" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/username/" },
-    { name: "mail",     url: "mailto:yourmail@gmail.com" },
+    { name: "github",   url: "https://github.com/Miguelburitica" },
+    { name: "linkedin", url: "https://www.linkedin.com/in/miguel-antonio-buritica-vargas/" },
   ],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },

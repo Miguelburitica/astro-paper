@@ -7,6 +7,8 @@ tags:
 description: "Que se hace cuando uno se entiende con alguien, pero ese alguien no quiere algo con uno?"
 ---
 
+Alistandome para ir al cowork de fin de año, sintiendome algo mareado y triste, escribo esto
+
 Bueno, es un nuevo día, anoche me trasnoché tomandome unas polas, estuve toda la mañana y tarde con ella, y estuvo muy bien, pero ella luego en la noche me dejó más claro, que no quiere algo serio conmigo, que ella quiere es explotar si soltería.
 
 Me hizo sentir un nudo en el cuello, que digo? que hago? al final ya lo habíamos hablado, y pues acepté no presionarla de cara a que procesara mejor su soltería, pero sí creo que no quiero esperar.

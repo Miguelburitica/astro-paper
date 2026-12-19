@@ -17,4 +17,4 @@ No quiero dejar acentarse la idea de que hay algo mal en mí, de que yo soy el p
 
 Tú párchate, no eres una chica introvertida, te gusta farrear, abraza eso, no tienes por qué sentir que es algo que debas disimular, estás joven y eres bella, tienes trabajo y mucha gente que tiene interés en ti, [disfrútalo](https://music.youtube.com/watch?v=1RKqOmSkGgM&si=0lTA_4tL-sDJ4GFP&drli=1)
 
-Será un diciembre de mierda, pero sobreviviré 💪🏽
+Será un diciembre de mierda, pero trabajaré en sobrevivir 💪🏽

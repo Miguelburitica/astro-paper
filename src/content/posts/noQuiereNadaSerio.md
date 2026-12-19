@@ -9,12 +9,12 @@ description: "Que se hace cuando uno se entiende con alguien, pero ese alguien n
 
 Alistandome para ir al cowork de fin de año, sintiendome algo mareado y triste, escribo esto
 
-Bueno, es un nuevo día, anoche me trasnoché tomandome unas polas, estuve toda la mañana y tarde con ella, y estuvo muy bien, pero ella luego en la noche me dejó más claro, que no quiere algo serio conmigo, que ella quiere es explotar si soltería.
+Bueno, es un nuevo día, anoche me trasnoché tomandome unas polas, estuve toda la mañana y tarde con ella, y estuvo muy bien, pero ella luego en la noche me dejó más claro, que no quiere algo serio conmigo, que ella quiere es explotar su soltería.
 
-Me hizo sentir un nudo en el cuello, que digo? que hago? al final ya lo habíamos hablado, y pues acepté no presionarla de cara a que procesara mejor su soltería, pero sí creo que no quiero esperar.
+Sentí como se ajustó un nudo en mi cuello, que digo? que hago? al final ya lo habíamos hablado, y yo acepté no presionarla de cara a que procesara mejor su soltería, pero es claro que no quiero esperar.
 
-Hoy, que estoy en Bogotá, la tengo cerca, y estoy cerca de las personas con las que trabajo y casi no veo, me voy a parchar, me va a valer verga mi sentimentalismo marica, voy a ser Miguel parchado, bailaré, ignoraré detalles peyes, y sólo reiré y bailaré, sino, para que vine?
+Hoy, que estoy en Bogotá, la tengo cerca, también estoy cerca de las personas con las que trabajo y casi no veo, me quiero parchar, me va a valer verga mi sentimentalismo marica, voy a ser Miguel parchado, bailaré, ignoraré detalles peyes, sólo reiré y bailaré, sino, para que vine, no?
 
-Luego, supongo que será tener la charla de adultos, y haré lo mejor para mí, apartarme...
+Luego, supongo que será tener la charla de adultos, y haré lo mejor para mí, supongo que apartarme...
 
-Que mierda, a veces no la comprendo, hace gestos y se comporta como si de verdad me quisiera en su vida, pero luego sólo no es así, por qué tiene que ser tan confuso? porque no sólo que salga bien y ya, somos adultos, queremos parcharnos, compartir, tantas cosas por experimentar, pero naaaaaa, mi vida es una buena comedia, never quite good, exclusively almost good.
+Que mierda, a veces no la comprendo, hace gestos y se comporta como si de verdad me quisiera en su vida, pero luego sólo no es así, por qué tiene que ser confuso? porque no sólo que salga bien y ya, somos adultos libres, queremos vivir bien, podemos compartir, hay tantas cosas por experimentar, pero naaaaaa, mi vida es una fuerte comedia, never quite good, exclusively almost good.

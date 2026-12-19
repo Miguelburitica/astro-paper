@@ -1,7 +1,7 @@
 ---
 title: "No quiere nada serio"
 pubDatetime: 2026-12-18T06:56:10-05:00
-featured: true
+featured: false
 tags:
   - personal
 description: "Que se hace cuando uno se entiende con alguien, pero ese alguien no quiere algo con uno?"

@@ -17,4 +17,6 @@ Hoy, que estoy en Bogotá, la tengo cerca, también estoy cerca de las personas 
 
 Luego, supongo que será tener la charla de adultos, y haré lo mejor para mí, supongo que apartarme...
 
-Que mierda, a veces no la comprendo, hace gestos y se comporta como si de verdad me quisiera en su vida, pero luego sólo no es así, por qué tiene que ser confuso? porque no sólo que salga bien y ya, somos adultos libres, queremos vivir bien, podemos compartir, hay tantas cosas por experimentar, pero naaaaaa, no depende de mi, y pues mi vida es una comedia, no?ßß never quite good, exclusively almost good.
+Que mierda, a veces no la comprendo, hace gestos y se comporta como si de verdad me quisiera en su vida, pero luego sólo no es así, por qué tiene que ser confuso? porque no sólo que salga bien y ya, somos adultos libres, queremos vivir bien, podemos compartir, hay tantas cosas por experimentar, pero naaaaaa, no depende de mi
+
+Y bueno mi vida es una comedia, no? never quite good, exclusively almost good.

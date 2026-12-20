@@ -15,7 +15,7 @@ Sentí como se ajustó un nudo en mi cuello, que digo? que hago? al final ya lo 
 
 Hoy, que estoy en Bogotá, la tengo cerca, también estoy cerca de las personas con las que trabajo y casi no veo, me quiero parchar, me va a valer verga mi sentimentalismo marica, voy a ser Miguel parchado, bailaré, ignoraré detalles peyes, sólo reiré y bailaré, sino, para que vine, no?
 
-Luego, supongo que será tener la charla de adultos, y haré lo mejor para mí, supongo que apartarme...
+Luego, supongo que será tener la charla de adultos, y tendré que considerar hacer lo mejor para mí, incluso si eso implica apartarme...
 
 Que mierda, a veces no la comprendo, hace gestos y se comporta como si de verdad me quisiera en su vida, pero luego sólo no es así, por qué tiene que ser confuso? porque no sólo que salga bien y ya, somos adultos libres, queremos vivir bien, podemos compartir, hay tantas cosas por experimentar, pero naaaaaa, no depende de mi
 

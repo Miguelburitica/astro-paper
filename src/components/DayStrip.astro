@@ -1,0 +1,161 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { DAY_STRIP_GRADIENT, getSky } from "@/utils/sky";
+
+type Props = {
+  /** Newest first */
+  posts: CollectionEntry<"posts">[];
+};
+
+const { posts } = Astro.props;
+
+/** Only the newest posts carry their title; the rest are just stars. */
+const LABELLED = 4;
+const HOURS = [0, 6, 12, 18, 24];
+
+const stars = posts.map(({ id, data, filePath }, index) => {
+  const sky = getSky(data.pubDatetime, data.timezone);
+  const isLabelled = index < LABELLED;
+  // Labelled posts get a row each so titles never collide. Older ones spread
+  // over the strip in a fixed pattern (golden-ratio steps look scattered).
+  const top = isLabelled ? 14 + index * 21 : 8 + ((index * 61.8) % 84);
+  return {
+    href: getPostUrl(id, filePath, Astro.currentLocale),
+    title: data.title,
+    isLabelled,
+    labelBefore: sky.dayPercent > 55,
+    time: sky.time,
+    style: {
+      left: `${sky.dayPercent}%`,
+      top: `${top}%`,
+      "--star": sky.stripInk,
+      "--chip": sky.stripColor,
+    },
+  };
+});
+---
+
+<nav aria-label="Posts según la hora en que se escribieron" class="day">
+  <div class="strip" style={{ backgroundImage: DAY_STRIP_GRADIENT }}>
+    <ul>
+      {
+        stars.map(star => (
+          <li style={star.style}>
+            <a
+              href={star.href}
+              title={`${star.title}, ${star.time}`}
+              class:list={{ old: !star.isLabelled }}
+            >
+              <span
+                class:list={[
+                  star.isLabelled ? "label" : "sr-only",
+                  { before: star.labelBefore },
+                ]}
+              >
+                {star.title}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="hours" aria-hidden="true">
+    {
+      HOURS.map(hour => (
+        <span style={{ left: `${(hour / 24) * 100}%` }}>{hour}:00</span>
+      ))
+    }
+  </div>
+</nav>
+
+<style>
+  .strip {
+    position: relative;
+    height: clamp(11rem, 22vw, 17rem);
+  }
+  li {
+    position: absolute;
+  }
+  a {
+    position: absolute;
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    outline-color: var(--star);
+  }
+  a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--star);
+    transition: scale 0.2s ease;
+  }
+  a.old::before {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+  a:hover::before {
+    scale: 1.5;
+  }
+  .label {
+    display: none;
+  }
+  .hours {
+    position: relative;
+    height: 2rem;
+    font-family: var(--font-label);
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+  }
+  .hours span {
+    position: absolute;
+    top: 0.5rem;
+    translate: -50%;
+  }
+  .hours span:first-child {
+    translate: 1rem;
+  }
+  .hours span:last-child {
+    translate: calc(-100% - 1rem);
+  }
+  @media (min-width: 48rem) {
+    .label {
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 0.125rem);
+      translate: 0 -50%;
+      max-width: 17rem;
+      padding: 0.125rem 0.5rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      color: var(--star);
+      background: var(--chip);
+    }
+    .label.before {
+      left: auto;
+      right: calc(100% + 0.125rem);
+    }
+    a:hover .label {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a::before {
+      transition: none;
+    }
+  }
+</style>

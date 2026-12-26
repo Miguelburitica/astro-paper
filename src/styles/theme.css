@@ -7,28 +7,30 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app: var(--font-alegreya);
+  --font-label: var(--font-alegreya-sans);
+  --font-mono: var(--font-google-sans-code);
 }
 
-/* Light theme values */
+/* Day: the page is a clear morning, links are the sunset */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
+  --background: #f6f7fb;
+  --foreground: #141a38;
+  --accent: #a63d24;
   --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --muted: #e4e7f2;
+  --muted-foreground: #565d78;
+  --border: #d5daea;
 }
 
-/* Dark theme values */
+/* Night: the page is the sky after nine, links are the dawn */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --background: #0d1330;
+  --foreground: #e9ecf8;
+  --accent: #f3b98c;
+  --accent-foreground: #0d1330;
+  --muted: #1f2754;
+  --muted-foreground: #a9b1d0;
+  --border: #2b3468;
 }

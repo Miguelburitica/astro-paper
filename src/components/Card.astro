@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
+import { getSky } from "@/utils/sky";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
 
@@ -11,21 +12,29 @@ type Props = {
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
 const { title, description, ...props } = data;
+const sky = getSky(data.pubDatetime, data.timezone);
 ---
 
-<li class="my-6">
+<li>
   <a
     href={getPostUrl(id, filePath, Astro.currentLocale)}
-    class:list={[
-      "text-accent inline-block text-lg font-medium",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
+    class="group grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-x-7"
   >
-    <Heading transition:name={toTransitionName(id)}>
-      {title}
-    </Heading>
+    <span
+      class="font-label block h-24 px-3 pt-2 text-3xl font-light sm:h-28 sm:text-[2.625rem] sm:leading-none"
+      style={{ backgroundImage: sky.gradient, color: sky.ink }}
+    >
+      {sky.time}
+    </span>
+    <span class="block">
+      <Heading
+        transition:name={toTransitionName(id)}
+        class="text-2xl leading-tight font-bold underline-offset-4 group-hover:underline sm:text-[1.75rem]"
+      >
+        {title}
+      </Heading>
+      <span class="mt-1 block leading-snug">{description}</span>
+      <Datetime {...props} class="text-muted-foreground mt-1.5" />
+    </span>
   </a>
-  <Datetime {...props} />
-  <p>{description}</p>
 </li>

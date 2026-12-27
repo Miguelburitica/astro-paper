@@ -23,39 +23,42 @@ export type Sky = {
   stripInk: string;
 };
 
-const NIGHT_INK = "#0b1230";
+const NIGHT_INK = "#1a0f1f";
 const DAY_INK = "#ffffff";
 
-/** The sky seen from top to horizon, by hour. */
+/**
+ * The sky seen from top to horizon, by hour. One family of colour all day: plum
+ * at night, rose at dawn, butter at noon, ember at sunset. No blues on purpose.
+ */
 const SKY_STOPS: [hour: number, top: string, middle: string, low: string][] = [
-  [0, "#0b1230", "#1c2358", "#262e69"],
-  [4.5, "#131a44", "#2c2f6b", "#4a4583"],
-  [6, "#2c2c66", "#7a4a7c", "#e39a78"],
-  [7, "#3b3670", "#a9566a", "#f0bd8f"],
-  [8.5, "#5b9fce", "#a5cfe6", "#f7dfc4"],
-  [12, "#5fabdf", "#9accec", "#dff0f6"],
-  [16.5, "#7fb3d9", "#f0d29a", "#f6ddb0"],
-  [17.75, "#5b3f80", "#b4536a", "#f0935a"],
-  [19, "#2a2a66", "#5d3f7d", "#b86a78"],
-  [20, "#161c4c", "#2b2f6e", "#453f80"],
-  [24, "#0b1230", "#1c2358", "#262e69"],
+  [0, "#1f1126", "#33193a", "#4d2650"],
+  [4.5, "#2a1530", "#54264d", "#8a3d5e"],
+  [6, "#4a2348", "#a04462", "#ee9f86"],
+  [7, "#6a2d54", "#c65f6c", "#f8c49c"],
+  [8.5, "#f3b795", "#f8d3ae", "#fbe8cb"],
+  [12, "#f3d58f", "#f8e4b4", "#fbeecb"],
+  [16.5, "#f2b95a", "#f6cd7a", "#fae3ae"],
+  [17.75, "#8e2f4e", "#cf5038", "#f3a04a"],
+  [19, "#4a2146", "#8e2f4e", "#d9603f"],
+  [20, "#2e1734", "#5a2a4e", "#8e3a56"],
+  [24, "#1f1126", "#33193a", "#4d2650"],
 ];
 
 /** The whole day laid out left to right, used on the home page. */
 const STRIP_STOPS: [hour: number, color: string][] = [
-  [0, "#0b1230"],
-  [4, "#161c48"],
-  [5.4, "#4a3f78"],
-  [6.3, "#d9806c"],
-  [7.4, "#f2c391"],
-  [9, "#a9d3ea"],
-  [12, "#6db6e6"],
-  [15, "#8cc4e8"],
-  [16.8, "#f2cf8e"],
-  [17.9, "#e98658"],
-  [18.9, "#7a4a86"],
-  [20.3, "#222a63"],
-  [24, "#0b1230"],
+  [0, "#1a0f1f"],
+  [4, "#2a1530"],
+  [5.4, "#5a2a4e"],
+  [6.3, "#b5506a"],
+  [7.4, "#ee9f86"],
+  [9, "#f8d3ae"],
+  [12, "#f9ecc9"],
+  [15, "#f7d98c"],
+  [16.8, "#f2ae4e"],
+  [17.9, "#e06a3a"],
+  [18.9, "#9c3350"],
+  [20.3, "#43203f"],
+  [24, "#1a0f1f"],
 ];
 
 export const DAY_STRIP_GRADIENT = `linear-gradient(90deg, ${STRIP_STOPS.map(

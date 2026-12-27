@@ -7,7 +7,7 @@ export const GET: APIRoute = ({ url }) =>
     {
       title: config.site.title,
       footer: config.site.description,
-      background: "linear-gradient(#3b3670, #a9566a 78%, #f0bd8f)",
+      background: "linear-gradient(#6a2d54, #b04a5e 78%, #f8c49c)",
       ink: "#ffffff",
     },
     url

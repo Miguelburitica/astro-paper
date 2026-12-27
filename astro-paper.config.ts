@@ -17,7 +17,7 @@ export default defineAstroPaperConfig({
     perIndex: 4,
   },
   features: {
-    lightAndDarkMode: true,
+    lightAndDarkMode: false, // siempre oscuro; con true vuelven el botón y el modo claro
     dynamicOgImage: true,
     showArchives: true,
     showBackButton: true,

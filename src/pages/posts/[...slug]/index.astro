@@ -9,7 +9,7 @@ import { getPostSlug, getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { getSky } from "@/utils/sky";
 import { slugifyStr } from "@/utils/slugify";
-import { toTransitionName } from "@/utils/toTransitionName";
+import { getPostTransition } from "@/utils/toTransitionName";
 import EditPost from "./_components/EditPost.astro";
 import ShareLinks from "./_components/ShareLinks.astro";
 import BackButton from "./_components/BackButton.astro";
@@ -78,6 +78,7 @@ const {
 } = post.data;
 
 const sky = getSky(pubDatetime, timezone);
+const transition = getPostTransition(post.id);
 
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
@@ -114,23 +115,37 @@ const ogImage = ogImageUrl
   <Header />
 
   <main id="main-content" data-pagefind-body>
-    <div style={{ backgroundImage: sky.gradient, color: sky.ink }}>
+    <div class="relative isolate" style={{ color: sky.ink }}>
+      <div
+        aria-hidden="true"
+        class="vt-sky absolute inset-0 -z-10"
+        style={{
+          backgroundImage: sky.gradient,
+          viewTransitionName: transition.sky,
+        }}
+      >
+      </div>
       <div class="app-layout pt-3 pb-20 sm:pb-28">
-        <BackButton />
+        {/* Named so they fade in above the sky, not under it */}
+        <div class="vt-late" style={{ viewTransitionName: "post-back" }}>
+          <BackButton />
+        </div>
         <p
-          class="font-label mt-6 text-7xl leading-none font-light sm:mt-10 sm:text-9xl"
+          class="vt-time font-label mt-6 w-fit text-7xl leading-none font-light sm:mt-10 sm:text-9xl"
+          style={{ viewTransitionName: transition.time }}
           data-pagefind-ignore
         >
           {sky.time}
         </p>
         <h1
-          style={{ viewTransitionName: toTransitionName(post.id) }}
-          class="mt-5 text-4xl leading-[1.08] font-bold sm:text-5xl"
+          style={{ viewTransitionName: transition.title }}
+          class="vt-text mt-5 w-fit text-4xl leading-[1.08] font-bold sm:text-5xl"
         >
           {title}
         </h1>
         <div
-          class="font-label mt-4 flex flex-wrap items-center gap-x-5 gap-y-1"
+          class="vt-late font-label mt-4 flex flex-wrap items-center gap-x-5 gap-y-1"
+          style={{ viewTransitionName: "post-meta" }}
         >
           <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
           <EditPost {hideEditPost} {post} />

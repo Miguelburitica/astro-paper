@@ -35,7 +35,10 @@ interface PostsConfig {
 }
 
 interface FeaturesConfig {
-  /** Enable light/dark mode toggle. Defaults to true. */
+  /**
+   * Light/dark mode with a toggle. Defaults to true. When false the toggle is
+   * hidden and the site is always dark, whatever the visitor's system prefers.
+   */
   lightAndDarkMode?: boolean;
   /**
    * Generate dynamic OG images per post and provide `/og.png` when the static

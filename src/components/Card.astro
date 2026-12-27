@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { getSky } from "@/utils/sky";
-import { toTransitionName } from "@/utils/toTransitionName";
+import { getPostTransition } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -13,6 +13,7 @@ const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
 const { title, description, ...props } = data;
 const sky = getSky(data.pubDatetime, data.timezone);
+const transition = getPostTransition(id);
 ---
 
 <li>
@@ -21,15 +22,27 @@ const sky = getSky(data.pubDatetime, data.timezone);
     class="group grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-x-7"
   >
     <span
-      class="font-label block h-24 px-3 pt-2 text-3xl font-light sm:h-28 sm:text-[2.625rem] sm:leading-none"
-      style={{ backgroundImage: sky.gradient, color: sky.ink }}
+      class="font-label relative isolate block h-24 px-3 pt-3 text-3xl leading-none font-light sm:h-28 sm:pt-2 sm:text-[2.625rem]"
+      style={{ color: sky.ink }}
+      data-post-sky={transition.sky}
     >
-      {sky.time}
+      <span
+        class="vt-sky absolute inset-0 -z-10"
+        style={{
+          backgroundImage: sky.gradient,
+          viewTransitionName: transition.sky,
+        }}></span>
+      <span
+        class="vt-text block w-fit"
+        style={{ viewTransitionName: transition.time }}
+      >
+        {sky.time}
+      </span>
     </span>
     <span class="block">
       <Heading
-        transition:name={toTransitionName(id)}
-        class="text-2xl leading-tight font-bold underline-offset-4 group-hover:underline sm:text-[1.75rem]"
+        transition:name={transition.title}
+        class="vt-text w-fit text-2xl leading-tight font-bold underline-offset-4 group-hover:underline sm:text-[1.75rem]"
       >
         {title}
       </Heading>

@@ -15,6 +15,7 @@
 /* Day: the page is almost white, links are the last red of the sunset */
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --background: #fbf7f8;
   --foreground: #2a1530;
   --accent: #a3283f;
@@ -26,6 +27,7 @@
 
 /* Night: the page is the sky after nine, links are the dawn */
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #1a0f1f;
   --foreground: #f6eaf0;
   --accent: #f4b183;

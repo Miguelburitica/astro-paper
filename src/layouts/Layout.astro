@@ -15,7 +15,8 @@ type Props = {
   canonicalURL?: string;
 };
 
-const { site } = config;
+const { site, features } = config;
+const fixedTheme = features.lightAndDarkMode ? undefined : "dark";
 
 const {
   title = site.title,
@@ -32,7 +33,8 @@ const rssHref = getAssetPath("rss.xml");
 <html
   dir={site.dir ?? "ltr"}
   lang={Astro.currentLocale ?? site.lang}
-  class="overflow-y-scroll motion-safe:scroll-smooth"
+  data-theme={fixedTheme}
+  class:list={["overflow-y-scroll motion-safe:scroll-smooth", fixedTheme]}
 >
   <head>
     <meta charset="UTF-8" />
@@ -101,9 +103,9 @@ const rssHref = getAssetPath("rss.xml");
       Inline FOUC-prevention script: sets data-theme on <html> before
       the browser paints. Runs synchronously, no defer/async.
     -->
-    <script is:inline>
+    <script is:inline define:vars={{ fixedTheme }}>
       (function () {
-        const stored = localStorage.getItem("theme");
+        const stored = fixedTheme ?? localStorage.getItem("theme");
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)"
         ).matches;
@@ -112,7 +114,7 @@ const rssHref = getAssetPath("rss.xml");
         root?.setAttribute("data-theme", theme);
         root?.classList.toggle("dark", theme === "dark");
         // Expose value so theme.ts can skip re-detection.
-        window.__theme = { value: theme };
+        window.__theme = { value: theme, fixed: Boolean(fixedTheme) };
       })();
     </script>
 

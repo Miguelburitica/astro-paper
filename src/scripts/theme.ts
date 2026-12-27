@@ -10,10 +10,12 @@ function getPreferredTheme(): string {
     : LIGHT;
 }
 
+const initial = (
+  window as unknown as { __theme?: { value: string; fixed: boolean } }
+).__theme;
+
 // Reuse the value already set by the inline FOUC-prevention script if available.
-let themeValue: string =
-  (window as unknown as { __theme?: { value: string } }).__theme?.value ??
-  getPreferredTheme();
+let themeValue: string = initial?.value ?? getPreferredTheme();
 
 function persist(): void {
   localStorage.setItem(THEME_KEY, themeValue);
@@ -60,10 +62,12 @@ document.addEventListener("astro:before-swap", event => {
   }
 });
 
-// Sync with OS-level dark/light preference changes.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    themeValue = matches ? DARK : LIGHT;
-    persist();
-  });
+// Sync with OS-level dark/light preference changes, unless the theme is fixed.
+if (!initial?.fixed) {
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", ({ matches }) => {
+      themeValue = matches ? DARK : LIGHT;
+      persist();
+    });
+}

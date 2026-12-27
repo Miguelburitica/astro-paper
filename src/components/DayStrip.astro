@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { DAY_STRIP_GRADIENT, getSky } from "@/utils/sky";
+import { getPostTransition } from "@/utils/toTransitionName";
 
 type Props = {
   /** Newest first */
@@ -26,6 +27,8 @@ const stars = posts.map(({ id, data, filePath }, index) => {
     isLabelled,
     labelBefore: sky.dayPercent > 55,
     time: sky.time,
+    gradient: sky.gradient,
+    transition: getPostTransition(id),
     style: {
       left: `${sky.dayPercent}%`,
       top: `${top}%`,
@@ -46,10 +49,14 @@ const stars = posts.map(({ id, data, filePath }, index) => {
               href={star.href}
               title={`${star.title}, ${star.time}`}
               class:list={{ old: !star.isLabelled }}
+              data-vt-sky={star.transition.sky}
+              data-vt-title={star.transition.title}
+              data-gradient={star.gradient}
             >
+              <span class="dot vt-sky" />
               <span
                 class:list={[
-                  star.isLabelled ? "label" : "sr-only",
+                  star.isLabelled ? "label vt-text" : "sr-only",
                   { before: star.labelBefore },
                 ]}
               >
@@ -70,6 +77,40 @@ const stars = posts.map(({ id, data, filePath }, index) => {
   </div>
 </nav>
 
+<script>
+  import type { TransitionBeforePreparationEvent } from "astro:transitions/client";
+
+  // A post is on the home page twice: as a card and as a star on the strip. The
+  // card owns the transition names; when the visitor opens the post from the
+  // star, the star takes them, so it is the star that grows into the sky.
+  document.addEventListener("astro:before-preparation", event => {
+    const navigation = event as TransitionBeforePreparationEvent;
+    const star =
+      navigation.sourceElement?.closest<HTMLElement>("[data-vt-sky]");
+    if (!star) return;
+
+    const load = navigation.loader;
+    navigation.loader = async () => {
+      await load();
+      const { vtSky = "", vtTitle = "" } = star.dataset;
+      const card = document
+        .querySelector(`[data-post-sky="${vtSky}"]`)
+        ?.closest("a");
+      card
+        ?.querySelectorAll<HTMLElement>(".vt-sky, .vt-text")
+        .forEach(piece => (piece.style.viewTransitionName = "none"));
+
+      const dot = star.querySelector<HTMLElement>(".dot");
+      const label = star.querySelector<HTMLElement>(".label");
+      if (dot) {
+        dot.style.viewTransitionName = vtSky;
+        dot.style.backgroundImage = star.dataset.gradient ?? "";
+      }
+      if (label) label.style.viewTransitionName = vtTitle;
+    };
+  });
+</script>
+
 <style>
   .strip {
     position: relative;
@@ -87,8 +128,7 @@ const stars = posts.map(({ id, data, filePath }, index) => {
     border-radius: 50%;
     outline-color: var(--star);
   }
-  a::before {
-    content: "";
+  .dot {
     position: absolute;
     inset: 0;
     margin: auto;
@@ -98,11 +138,11 @@ const stars = posts.map(({ id, data, filePath }, index) => {
     background: var(--star);
     transition: scale 0.2s ease;
   }
-  a.old::before {
+  .old .dot {
     width: 0.4rem;
     height: 0.4rem;
   }
-  a:hover::before {
+  a:hover .dot {
     scale: 1.5;
   }
   .label {
@@ -154,7 +194,7 @@ const stars = posts.map(({ id, data, filePath }, index) => {
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    a::before {
+    .dot {
       transition: none;
     }
   }

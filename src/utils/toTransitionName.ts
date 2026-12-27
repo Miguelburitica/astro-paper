@@ -24,3 +24,13 @@ export const toTransitionName = (str: string): string => {
   if (!result) result = "post";
   return result;
 };
+
+/**
+ * The pieces of a post that travel between a list and its page. Names must be
+ * unique in a page, so each post has its own set. How they move is set by the
+ * `vt-*` classes in src/styles/global.css.
+ */
+export const getPostTransition = (id: string) => {
+  const title = toTransitionName(id);
+  return { title, sky: `sky-${title}`, time: `time-${title}` };
+};

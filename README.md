@@ -8,12 +8,14 @@ Mi blog personal: tecnología, malparidéz y no mucho más.
 
 Cada post lleva el cielo de la hora en que se escribió. La hora sale de `pubDatetime`, en la zona horaria del sitio, y con ella se calculan los colores de la tarjeta, del encabezado del post y de la imagen que aparece al compartirlo. En la portada, la franja es un día completo y cada punto es un post.
 
-| Qué cambiar                          | Dónde                           |
-| :----------------------------------- | :------------------------------ |
-| Título, URL, redes y opciones        | `astro-paper.config.ts`         |
-| Colores del cielo por hora           | `src/utils/sky.ts`              |
-| Franja del día en la portada         | `src/components/DayStrip.astro` |
-| Colores de la página, claro y oscuro | `src/styles/theme.css`          |
+| Qué cambiar                          | Dónde                                                                      |
+| :----------------------------------- | :------------------------------------------------------------------------- |
+| Título, URL, redes y opciones        | `astro-paper.config.ts`                                                    |
+| Colores del cielo por hora           | `src/utils/sky.ts`                                                         |
+| Franja del día en la portada         | `src/components/DayStrip.astro`                                            |
+| Colores de la página, claro y oscuro | `src/styles/theme.css`                                                     |
+| Transiciones entre páginas           | clases `vt-*` en `src/styles/global.css` y `src/utils/toTransitionName.ts` |
+| Siempre oscuro o con botón de tema   | `lightAndDarkMode` en `astro-paper.config.ts`                              |
 
 ## Escribir un post
 
